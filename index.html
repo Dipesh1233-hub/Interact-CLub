@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interact Club</title>
+
+<style>
+
+/* GENERAL */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#9fa1a8;
+}
+
+/* NAVBAR */
+nav{
+position:sticky;
+top:0;
+background:#003366;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+nav img{
+width:45px;
+border-radius:50%;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#ffcc00;
+}
+
+/* HERO SECTION */
+.hero{
+height: 70vh;
+min-height: auto;
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+color:rgb(20, 19, 19);
+text-align:top;
+}
+
+.hero h1{
+font-size:50px;
+}
+
+.hero p{
+margin-top:10px;
+font-size:20px;
+}
+
+/* SECTION */
+section{
+padding:60px 30px;
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+color:#003366;
+}
+
+/* BOARD MEMBERS */
+.members{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+}
+
+.committee-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  justify-items: center;
+}
+
+.committee-head {
+  grid-column: 1 / -1;
+}
+
+
+
+/* Registration Form  */
+.register{
+    
+flex-wrap:wrap;
+justify-content:center;
+
+}
+
+
+.card{
+background:white;
+padding:20px;
+width:200px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:10px;
+}
+
+/* EVENTS */
+.events{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.event-box{
+background:white;
+padding:20px;
+width:250px;
+border-radius:10px;
+box-shadow:0 0 8px gray;
+}
+
+/* Gallery Section */
+#gallery{
+text-align:center;
+padding:60px 20px;
+}
+
+/* Gallery Grid */
+.gallery-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin-top:30px;
+}
+
+/* Gallery Card */
+.gallery-item{
+width:260px;
+height:180px;
+overflow:hidden;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+transition:0.4s;
+}
+
+/* Gallery Image */
+.gallery-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.4s;
+}
+
+
+/* Hover Effects */
+.gallery-item:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.gallery-item:hover img{
+transform:scale(1.1);
+}
+
+/* CONTACT */
+.contact{
+background:#465a6e;
+color:white;
+padding: 5px;
+}
+
+/* FOOTER */
+footer{
+background:#002244;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+
+.form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.form input, .form textarea{
+padding:10px;
+border-radius:5px;
+border:1px solid gray;
+}
+
+.form button{
+padding:10px;
+background:#003366;
+color:rgb(22, 22, 22);
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.form button:hover{
+background:#00509e;
+}
+.slideshow{
+position:relative;
+width:300px;
+height:200px;
+margin:auto;
+}
+
+
+.hero{
+height:50vh;
+min-height:400px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:rgb(24, 5, 134);
+position:relative;
+overflow:hidden;
+
+animation:heroSlide 15s infinite;
+background-size:cover;
+background-position:center;
+}
+
+/* Dark overlay */
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.55);
+}
+
+/* NAVBAR STYLING */
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown button styling */
+.dropbtn {
+  text-decoration: none;
+  color: black;
+  padding: 10px;
+}
+
+#popup{
+  width: 100px;
+  height: 100px;
+}
+
+/* Dropdown content (hidden by default) */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: rgb(19, 18, 18);
+  min-width: 150px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+/* Links inside dropdown */
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: black;
+}
+
+/* Hover effect for dropdown links */
+.dropdown-content a:hover {
+  background-color: #171717;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Optional: hover effect for main dropbtn */
+.dropdown:hover .dropbtn {
+  color: blue;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<div>
+<img src="interact.jfif">
+</div>
+
+<div>
+<a href="#about">About</a>
+<a href="#members">Board</a>
+<a href="#events">Events</a>
+<a href="#gallery">Gallery</a>
+<a href="#committee">Service Committee</a>
+<a href="#register">Registration Form </a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<div>
+<h1>Interact Club of Seabird </h1>
+<p>Service Above Self</p>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Our Club</h2>
+<p>
+Interact Club is a youth service organization sponsored by Rotary International.
+We focus on leadership, social service, and community development.
+</p>
+</section>
+
+<!-- BOARD MEMBERS -->
+<section id="members">
+<h2>Board of Directors</h2>
+
+<div class="members">
+
+<div class="card">
+<img src="president.jpeg">
+<h3>President</h3>
+<p>Itr. Dipesh Shrestha </p>
+</div>
+
+<div class="card">
+<img src="president.jpg.png">
+<h3>Vice President</h3>
+<p>Itr. Yogesh Adhikari </p>
+</div>
+
+<div class="card">
+<img src="one.jpg">
+<h3>Secretary</h3>
+<p>Itr. Sagun Prajapati </p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>Joint-Secretary</h3>
+<p>Itr. Jenif Nagarkoti </p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>Treasurer</h3>
+<p>Itr. Deepika Tamang </p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>Joint Treasurer </h3>
+<p>Itr. Sunita Khatri </p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>Club Service Director</h3>
+<p>Itr. Ira Shrestha</p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>International Club Service Director</h3>
+<p>Itr. Bipin Yadav  </p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>Community Service Director</h3>
+<p>Itr. Binita Tamang </p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>It Head</h3>
+<p>Itr. Akib Shrestha </p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>It Officer </h3>
+<p>Itr. Sakshyam Khadka</p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>It Officer </h3>
+<p>Itr. Rabina Syangtan </p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>Sergeant at Arms</h3>
+<p>Itr. Udaya Shrestha</p>
+</div>
+<div class="card">
+<img src="president.jpg.png">
+<h3>Sergeant at Arms</h3>
+<p>Itr. Sangam Shrestha </p>
+</div>
+<div class="card">
+<img src="pratikshya.jpeg">
+<h3>Prsident Elect</h3>
+<p>Itr. Pratikshya Shrestha </p>
+</div>
+
+</div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+<h2>Our Events</h2>
+
+<div class="events">
+
+<div class="event-box">
+<h3>Letterhead Exchange </h3>
+<p>New Dhaka</p>
+<a href="Letterhead Exchange (New Dhaka).pdf" target="_blank"> View pdf</a>
+</div>
+
+<div class="event-box">
+<h3>Letterhead Exchange</h3>
+<p>Tongi</p>
+<a href="Letterhead Exchange (Tongi).pdf" target="_blank"> View pdf</a>
+</div>
+
+<div class="event-box">
+<h3>Orientation Program </h3>
+<p>IC of seabird</p>
+<a href="Orientation.pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Water Distributioon </h3>
+<p>Gai Jatra</p>
+<a href="Water Distributioon.pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Teej Dance </h3>
+<p>Dance Competition</p>
+<a href="Teej Dance .pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Talent Show </h3>
+<p>IC of seabird</p>
+<a href="Talent show.pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Farewell </h3>
+<p>Graduates</p>
+<a href="Farewell.pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Deusi Bhailo </h3>
+<p>Entertainment</p>
+<a href="Deusi Bhailo.pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Orientation Program </h3>
+<p>IC odf seabird</p>
+<a href="Orientation.pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Hiking  </h3>
+<p>Jamachoo</p>
+<a href="Hiking .pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>DG Visit   </h3>
+<p>Rtn. Binod Koirala </p>
+<a href="DG viist.pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Greeting Exchange  </h3>
+<p>Christmas </p>
+<a href="Christmas Greeting Exchange Program.pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Open MIC  </h3>
+<p>Rotaract Club of Madhyapur  </p>
+<a href="Open Mic.pdf" target="_blank"> View pdf</a>
+</div>
+<div class="event-box">
+<h3>Hat Bazar </h3>
+<p>Rotary Club of Madhyapur </p>
+<a href="Hat Bazar .pdf" target="_blank"> View pdf</a>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>Our Gallery and Achievements</h2>
+
+<div class="gallery-container">
+
+<div class="gallery-item">
+<img src="two.webp">
+</div>
+
+<div class="gallery-item">
+<img src="one.jpg">
+</div>
+
+<div class="gallery-item">
+<img src="three.jpg">
+</div>
+
+<div class="gallery-item">
+<img src="four.jpg">
+</div>
+
+<div class="gallery-item">
+<img src="five.jpg">
+</div>
+
+<div class="gallery-item">
+<img src="six.jpeg">
+</div>
+
+<div class="gallery-item">
+<img src="seven.jpeg">
+</div>
+
+<div class="gallery-item">
+<img src="eight.jpeg">
+</div>
+<div class="gallery-item">
+<img src="A1.png">
+</div>
+<div class="gallery-item">
+<img src="A2.png">
+</div>
+<div class="gallery-item">
+<img src="A3.png">
+</div>
+</div>
+
+
+<!-- Service Committee Members -->
+<section id="committee">
+<h2>Service Committee Members </h2>
+
+<div class="committee-grid">
+
+
+<div class="card committee-head">
+  <img src="pratikshya.jpeg">
+  <h3>Committee Head</h3>
+  <p>Itr. Pratikshya Shrestha</p>
+</div>
+
+
+<div class="card">
+<img src="president.jpg.png">
+<h3>Committee Member </h3>
+<p>Itr.Suprina Shrestha </p>
+</div>
+
+<div class="card">
+<img src="riddhima.jpeg">
+<h3>Committee Member </h3>
+<p>Itr.Riddhima Ranjit </p>
+</div>
+
+<div class="card">
+<img src="president.jpg.png">
+<h3>Committee Member</h3>
+<p>Itr.Rojisha Prajapati </p>
+</div>
+
+<div class="card">
+<img src="alson.jpeg">
+<h3>Committee Member</h3>
+<p>Itr.Alson Giri </p>
+</div>
+
+<div class="card">
+<img src="yushna.jpeg">
+<h3>Committee Member</h3>
+<p>Itr.Yushna Giri </p>
+</div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+<h2>Contact Us</h2>
+<p>Email: interactclubofseabird@email.com</p>
+<p>Phone: +977 9749414716</p>
+</section>
+
+<!-- Registration Form -->
+<section id="register" class="register">
+<h2>Registration Form</h2>
+
+<form
+  action="https://formspree.io/f/mnjzelzy"
+  method="POST"
+ class="form">
+<input type="text" placeholder="Full Name" name="name" required>
+<input type="email" placeholder="Email" name="email" required>
+<input type="text" placeholder="School / College" name=" College">
+<input type="text" placeholder="Position Interested" name="Position">
+
+<textarea placeholder="Message" name="Message"></textarea>
+
+<button type="submit">Submit</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 Interact Club of Seabird</p>
+</footer>
+<script>
+const images = document.querySelectorAll(".gallery-item img");
+
+images.forEach(img => {
+    img.onclick = () => {
+        let popup = document.createElement("div");
+        popup.style.position="fixed";
+        popup.style.top="0";
+        popup.style.left="0";
+        popup.style.width="100%";
+        popup.style.height="100%";
+        popup.style.background="rgba(0,0,0,0.😎";
+        popup.style.display="flex";
+        popup.style.justifyContent="center";
+        popup.style.alignItems="center";
+
+        let popupImg = document.createElement("img");
+        popupImg.src = img.src;
+        popupImg.style.maxWidth="80%";
+        popupImg.style.borderRadius="10px";
+
+        popup.appendChild(popupImg);
+        document.body.appendChild(popup);
+
+        popup.onclick = () => popup.remove();
+    }
+});
+</script>
+<script>
+const members = document.querySelectorAll(".card img");
+
+members.forEach(img => {
+    img.onclick = () => {
+        // Create popup overlay
+        let popup = document.createElement("div");
+        popup.style.position = "fixed";
+        popup.style.top = "0";
+        popup.style.left = "0";
+        popup.style.width = "100%";
+        popup.style.height = "100%";
+        popup.style.background = "rgba(0,0,0,0.😎";
+        popup.style.display = "flex";
+        popup.style.justifyContent = "center";
+        popup.style.alignItems = "center";
+        popup.style.zIndex = "1000";
+        
+        // Create enlarged image
+        let popupImg = document.createElement("img");
+        popupImg.src = img.src;
+        popupImg.style.maxWidth = "50%";
+        popupImg.style.borderRadius = "10px";
+        popupImg.style.boxShadow = "0 10px 25px rgba(0,0,0,0.5)";
+        popupImg.id = "popup";
+        
+        // Optional: Add member name below image
+        let name = document.createElement("p");
+        name.textContent = img.nextElementSibling.textContent + " - " + img.nextElementSibling.nextElementSibling.textContent;
+        name.style.color = "black";
+        name.style.marginTop = "80px";
+        name.style.fontSize = "20px";
+        name.style.textAlign = "center";
+
+        let contentDiv = document.createElement("div");
+        contentDiv.style.textAlign = "center";
+        contentDiv.appendChild(popupImg);
+        contentDiv.appendChild(name);
+
+        popup.appendChild(contentDiv);
+        document.body.appendChild(popup);
+
+        // Remove popup on click
+        popup.onclick = () => popup.remove();
+    }
+});
+</script>
+
+
+</body>
+</html>
